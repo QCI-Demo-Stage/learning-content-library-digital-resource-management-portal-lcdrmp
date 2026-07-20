@@ -1,0 +1,8 @@
+# Keycloak local stack
+infra/keycloak/.env
+
+# Auth service secrets & generated artifacts
+services/auth/.env
+services/auth/keys/private.pem
+services/auth/coverage/
+services/auth/*.tsbuildinfo
