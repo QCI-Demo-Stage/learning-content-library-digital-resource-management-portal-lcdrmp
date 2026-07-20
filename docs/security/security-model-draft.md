@@ -7,10 +7,12 @@
 | Epic | Authentication & Role-Based Access Control (RBAC) Service |
 | Story ID | `c7f22cad-6c29-4c79-8485-ee06aed4b181` |
 | Task ID | `f11e7a3e-3a76-4ad8-aaed-e0314fcd5663` |
-| Status | **DRAFT** — pending security lead review |
+| Status | **SUPERSEDED** by `docs/security/security-model.md` (`1.0.0`) |
 | Version | `0.1.0-draft` |
 | Date | 2026-07-20 |
 | Classification | Internal — Security Architecture |
+
+> This draft is retained for auditability. Implementers must use **v1.0.0** artifacts: `security-model.md`, `matrix/permission-matrix.md`, and `oidc-integration-requirements.md`.
 
 ---
 

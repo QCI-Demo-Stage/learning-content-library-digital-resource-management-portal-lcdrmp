@@ -1,13 +1,15 @@
 # LCDRMP Security Documentation
 
-This directory holds the Authentication & RBAC security model for the Learning Content Library & Digital Resource Management Portal (LCDRMP).
+Authentication & RBAC security model for the Learning Content Library & Digital Resource Management Portal (LCDRMP).
 
-| Document | Description | Status |
-| --- | --- | --- |
-| [security-model-draft.md](./security-model-draft.md) | Initial draft: domains, roles, permissions, OIDC scopes | Draft |
-| [security-model.md](./security-model.md) | Finalized security model (after review) | Pending review |
-| [matrix/permission-matrix.md](./matrix/permission-matrix.md) | Normative RBAC permission matrix | Pending review |
-| [oidc-integration-requirements.md](./oidc-integration-requirements.md) | OAuth2/OIDC integration requirements | Pending review |
-| [reviews/](./reviews/) | Asynchronous security review threads | Active |
+| Document | Description | Status | Version |
+| --- | --- | --- | --- |
+| [security-model.md](./security-model.md) | Finalized security model (umbrella) | **FINAL** | `1.0.0` |
+| [matrix/permission-matrix.md](./matrix/permission-matrix.md) | Normative RBAC matrix + scope map | **FINAL** | `1.0.0` |
+| [oidc-integration-requirements.md](./oidc-integration-requirements.md) | OAuth2/OIDC integration requirements | **FINAL** | `1.0.0` |
+| [security-model-draft.md](./security-model-draft.md) | Historical draft (superseded) | Superseded | `0.1.0-draft` |
+| [reviews/permission-matrix-review-thread.md](./reviews/permission-matrix-review-thread.md) | Asynchronous security review thread | Closed | — |
 
-Story: Define Security Model and Permission Matrix (`c7f22cad-6c29-4c79-8485-ee06aed4b181`)
+**Version tag:** `security-model-v1.0.0`  
+**Approval signature:** `LCDRMP-SEC-MODEL-v1.0.0`  
+**Story:** Define Security Model and Permission Matrix (`c7f22cad-6c29-4c79-8485-ee06aed4b181`)
