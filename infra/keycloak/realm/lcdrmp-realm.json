@@ -1,0 +1,137 @@
+{
+  "realm": "lcdrmp",
+  "enabled": true,
+  "displayName": "LCDRMP",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "refreshTokenMaxReuse": 0,
+  "revokeRefreshToken": true,
+  "roles": {
+    "realm": [
+      { "name": "viewer", "description": "LCDRMP Viewer" },
+      { "name": "editor", "description": "LCDRMP Editor" },
+      { "name": "admin", "description": "LCDRMP Admin" }
+    ]
+  },
+  "users": [
+    {
+      "username": "dev.user",
+      "enabled": true,
+      "email": "dev.user@lcdrmp.local",
+      "emailVerified": true,
+      "firstName": "Dev",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DevUser_ChangeMe1!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["viewer", "editor"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "lcdrmp-auth-service",
+      "name": "LCDRMP Auth Service",
+      "description": "Confidential BFF / Auth microservice client",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "lcdrmp-auth-dev-client-secret-change-me",
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "authorizationServicesEnabled": false,
+      "fullScopeAllowed": false,
+      "redirectUris": [
+        "http://localhost:3001/token",
+        "http://localhost:3001/auth/callback",
+        "http://127.0.0.1:3001/token",
+        "http://127.0.0.1:3001/auth/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:3001",
+        "http://127.0.0.1:3001"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "access.token.lifespan": "900",
+        "client.secret.creation.time": "1710000000"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "microprofile-jwt"
+      ],
+      "protocolMappers": [
+        {
+          "name": "lcdrmp-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "lcdrmp_roles",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "audience-lcdrmp-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "lcdrmp-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "lcdrmp-api",
+      "name": "LCDRMP API Audience",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "openid",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "false",
+        "display.on.consent.screen": "false"
+      }
+    }
+  ]
+}

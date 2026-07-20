@@ -6,8 +6,15 @@ vendor/
 .env
 .env.local
 
-# Build / IDE
+# Secrets / keys (never commit private material)
+**/keys/private.pem
+**/*.pem
+!**/keys/public.pem
+
+# Build / IDE / coverage
 dist/
 build/
+coverage/
 .idea/
 *.log
+*.tsbuildinfo
