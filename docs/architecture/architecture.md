@@ -494,7 +494,7 @@ Estimates below model a **non-production + initial production** footprint for ar
 | Gateway | ALB + ingress autoscaling; rate limits per client and tenant |
 | Caching | Redis (ElastiCache) optional for ACL resolution and permission check memoization (TTL-bound, invalidate on `iam`/`lib` events) |
 
-**Capacity targets (initial):** design for 10k concurrent authenticated users, 5M documents, p95 search &lt; 300 ms for typical queries — validated under load testing before GA.
+**Capacity targets (initial):** design for 10k concurrent authenticated users, 5M documents, p95 search under 300 ms for typical queries — validated under load testing before GA.
 
 ---
 
