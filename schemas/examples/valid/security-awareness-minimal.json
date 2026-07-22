@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Information Security Awareness",
+  "description": "Foundational security hygiene training for all employees covering phishing, passwords, and data handling.",
+  "author": "Security Awareness Team",
+  "version": "2.0.1",
+  "tags": [
+    "domain:security",
+    "topic:information-security",
+    "format:interactive",
+    "delivery:microlearning",
+    "compliance:required",
+    "region:global"
+  ],
+  "language": "en",
+  "contentType": "module",
+  "skillLevel": "beginner",
+  "audience": ["employee", "contractor"],
+  "status": "published",
+  "durationMinutes": 20
+}

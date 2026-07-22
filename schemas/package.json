@@ -1,0 +1,13 @@
+{
+  "name": "@lcdrmp/metadata-schemas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LCDRMP learning asset metadata JSON Schema and CI validation tooling",
+  "scripts": {
+    "validate": "ajv validate -s v1.0/metadata.schema.json -d \"examples/valid/*.json\" --spec=draft7 -c ajv-formats --errors=text"
+  },
+  "devDependencies": {
+    "ajv-cli": "5.0.0",
+    "ajv-formats": "3.0.1"
+  }
+}

@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-metadata-schema:
+    name: Validate metadata schema
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: schemas/package-lock.json
+
+      - name: Install schema validation tooling
+        working-directory: schemas
+        run: npm ci
+
+      - name: Validate sample payloads against metadata schema
+        # Fail the job if any sample fails schema validation (ajv non-zero exit)
+        working-directory: schemas
+        run: |
+          set -euo pipefail
+          echo "Validating examples/valid/*.json against v1.0/metadata.schema.json"
+          npm run validate
+          echo "All sample payloads are valid."
+
+      - name: Ensure canonical schema matches versioned v1.0 (except \$id)
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import json
+          import sys
+
+          with open("schemas/metadata.schema.json", encoding="utf-8") as f:
+              canonical = json.load(f)
+          with open("schemas/v1.0/metadata.schema.json", encoding="utf-8") as f:
+              versioned = json.load(f)
+          canonical.pop("$id", None)
+          versioned.pop("$id", None)
+          if canonical != versioned:
+              print(
+                  "schemas/metadata.schema.json and schemas/v1.0/metadata.schema.json diverge beyond $id",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          print("Canonical and v1.0 schemas are aligned.")
+          PY

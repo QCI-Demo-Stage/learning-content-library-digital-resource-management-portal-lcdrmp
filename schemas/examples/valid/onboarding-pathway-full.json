@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "assetId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "title": "New Hire Onboarding Pathway",
+  "description": "Blended onboarding pathway covering culture, tools, compliance essentials, and role-specific product training for first 30 days.",
+  "author": {
+    "name": "People Experience",
+    "email": "people-experience@example.com",
+    "userId": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"
+  },
+  "version": "1.0.0",
+  "tags": [
+    "domain:onboarding",
+    "domain:hr",
+    "domain:product",
+    "topic:code-of-conduct",
+    "topic:tools-and-systems",
+    "format:scorm-package",
+    "delivery:blended",
+    "compliance:required",
+    "region:na"
+  ],
+  "language": "en-US",
+  "contentType": "course",
+  "skillLevel": "beginner",
+  "audience": ["employee"],
+  "keywords": ["onboarding", "new-hire", "day-1", "compliance"],
+  "status": "approved",
+  "license": "proprietary",
+  "durationMinutes": 180,
+  "libraryId": "c2eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+  "folderId": "d3eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+  "createdAt": "2026-03-01T09:00:00Z",
+  "updatedAt": "2026-06-15T16:45:00Z",
+  "customAttributes": {
+    "programCode": "NH-30",
+    "mandatory": true,
+    "tracks": ["corporate", "engineering", "sales"]
+  }
+}
