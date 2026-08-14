@@ -1,0 +1,113 @@
+/* Global reset, tokens, and base styles for HEDCSP */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-body, 'IBM Plex Sans', sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text, #15202b);
+  background:
+    radial-gradient(
+      ellipse 120% 80% at 100% -10%,
+      rgba(11, 110, 110, 0.12),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 90% 60% at -10% 100%,
+      rgba(196, 92, 38, 0.08),
+      transparent 50%
+    ),
+    var(--color-background, #f3f6f8);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-md, 1rem);
+  z-index: 1000;
+  padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
+  background: var(--color-primary, #0b6e6e);
+  color: var(--color-primary-contrast, #fff);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm, 0.25rem);
+}
+
+.skip-link:focus {
+  top: var(--space-md, 1rem);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display, 'Libre Franklin', sans-serif);
+  line-height: 1.2;
+  margin: 0 0 var(--space-md, 1rem);
+  color: var(--color-text);
+}
+
+p {
+  margin: 0 0 var(--space-md, 1rem);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
