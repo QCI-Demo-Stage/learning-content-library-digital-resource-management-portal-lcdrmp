@@ -1,0 +1,23 @@
+.devices-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.devices-page__header {
+  max-width: 44rem;
+}
+
+.devices-page__title {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--color-text);
+}
+
+.devices-page__lead {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+}
