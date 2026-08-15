@@ -1,6 +1,6 @@
 # HEDCSP Web Portal
 
-Healthcare Equipment Digital Configuration & Support Portal (HEDCSP) frontend — a production-ready React + TypeScript scaffold with accessible core layout, responsive grid, theming, and enforced code quality.
+Healthcare Equipment Digital Configuration & Support Portal (HEDCSP) frontend — React + TypeScript with responsive, WCAG 2.1 AA–oriented UI for dashboard, devices, device detail, and settings.
 
 ## Prerequisites
 
@@ -10,139 +10,68 @@ Healthcare Equipment Digital Configuration & Support Portal (HEDCSP) frontend �
 ## Getting started
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd <repository-directory>
-
-# Install dependencies
 npm install
-
-# Start the development server
 npm run dev
 ```
 
 Open the URL printed by Vite (typically `http://localhost:5173`).
 
-### Other scripts
+### Scripts
 
-| Script                  | Description                                          |
-| ----------------------- | ---------------------------------------------------- |
-| `npm run build`         | Type-check and create a production build in `dist/`  |
-| `npm run preview`       | Preview the production build locally                 |
-| `npm run lint`          | Run ESLint (React + TypeScript + Prettier rules)     |
-| `npm run lint:fix`      | Auto-fix lint issues where possible                  |
-| `npm run format`        | Format the codebase with Prettier                    |
-| `npm run format:check`  | Check formatting without writing                     |
-| `npm run typecheck`     | Run the TypeScript project references build          |
-| `npm test`              | Run unit tests once (Vitest + React Testing Library) |
-| `npm run test:watch`    | Run tests in watch mode                              |
-| `npm run test:coverage` | Run tests with coverage report                       |
+| Script                  | Description                                              |
+| ----------------------- | -------------------------------------------------------- |
+| `npm run build`         | Type-check and create a production build in `dist/`      |
+| `npm run preview`       | Preview the production build locally                     |
+| `npm run lint`          | Run ESLint                                               |
+| `npm run typecheck`     | Run the TypeScript project references build              |
+| `npm test`              | Unit/integration tests (Vitest + Testing Library + axe)  |
+| `npm run test:e2e`      | Cypress accessibility + responsiveness (preview server)  |
+| `npm run test:a11y`     | Unit a11y suite, build, then Cypress e2e                 |
+| `npm run test:coverage` | Vitest coverage report                                   |
+
+## Primary routes
+
+| Path                   | Purpose                                      |
+| ---------------------- | -------------------------------------------- |
+| `/`                    | Responsive dashboard with fleet metrics      |
+| `/devices`             | Accessible device inventory list + filters   |
+| `/devices/:deviceId`   | Device detail with labeled actions           |
+| `/settings`            | Profile, notifications, accessibility prefs  |
+
+## Accessibility & responsiveness
+
+- Semantic landmarks, skip link, focus-visible styles
+- Device list `listbox`/`option` keyboard selection
+- Settings form labels, fieldsets, live status, validation alerts
+- Theme tokens targeted to WCAG 2.1 AA contrast
+- Breakpoints: mobile `<768`, tablet `≥768`, desktop `≥1024`
+
+See [docs/accessibility-test-results.md](docs/accessibility-test-results.md) for tooling, results, and remediation guidance.
 
 ## Folder structure
 
 ```text
 src/
   components/
-    layout/           # Header, Footer, Navigation, Layout shell
-  styles/
-    global.css        # Base styles, focus, skip link
-    grid.css          # Responsive CSS Grid utilities
-    layout.css        # Shell / landmark component styles
-  theme/
-    ThemeProvider.tsx # Theme context + CSS variable application
-    tokens.ts         # WCAG-oriented light/dark design tokens
-  test/
-    setup.ts          # Vitest + Testing Library setup
-  App.tsx             # Application composition
-  main.tsx            # Bootstrap entry
-public/               # Static assets
+    layout/       # Header, Footer, Navigation, Layout shell
+    dashboard/    # Dashboard metrics + panels
+    devices/      # DeviceList, DeviceDetail
+    settings/     # SettingsForm
+  pages/          # Route-level page compositions
+  data/           # Sample device inventory
+  styles/         # Global, grid, layout, page styles
+  theme/          # ThemeProvider + WCAG-oriented tokens
+  test/           # Vitest setup + render helpers
+cypress/          # E2E accessibility and responsiveness specs
+docs/             # Accessibility test results documentation
 ```
-
-### Component organization
-
-- Put reusable UI in `src/components/` grouped by domain (`layout`, future `devices`, `ota`, etc.).
-- Keep page-level composition thin; prefer composing layout + feature components.
-- Colocate unit tests as `*.test.tsx` next to the component under test.
-- Prefer TypeScript path aliases (`@/...`) for imports from `src`.
-
-## Architecture notes
-
-### Core layout
-
-- Semantic landmarks: `<header role="banner">`, `<nav>`, `<main role="main">`, `<footer role="contentinfo">`
-- Skip link to `#main-content`
-- Keyboard support for navigation (Tab / Shift+Tab, Arrow keys, Home/End)
-- Mobile nav disclosure with `aria-expanded` / `aria-controls`
-
-### Responsive grid
-
-- Mobile: 4 columns (`< 768px`)
-- Tablet: 8 columns (`≥ 768px`)
-- Desktop: 12 columns (`≥ 1024px`)
-- Utility classes: `.container`, `.grid`, `.col-span-*`, `.stack`, `.cluster`
-
-### Theming
-
-- CSS custom properties driven by `ThemeProvider`
-- Light/dark modes with persisted preference (`localStorage`) and `prefers-color-scheme` fallback
-- Color pairs targeted to **WCAG 2.1 AA** contrast (text ≥ 4.5:1, UI ≥ 3:1)
 
 ## Coding standards
 
-- **TypeScript only** — no new JavaScript source files
-- **Strict TypeScript** enabled (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, etc.)
-- **ESLint** with `@eslint/js`, `typescript-eslint`, `eslint-plugin-react`, hooks, refresh, and Prettier integration
-- **Prettier** as the single formatter (`prettier/prettier` is an ESLint error)
-- Prefer semantic HTML and ARIA landmarks over div-only structures
-- Keep components focused; extract shared types/helpers when reused
-
-## Testing
-
-Tests use **Vitest** (Jest-compatible API) with **React Testing Library** and **jsdom**.
-
-```bash
-npm test
-npm run test:watch
-npm run test:coverage
-```
-
-Sample coverage includes:
-
-- Header rendering, theme toggle accessibility, keyboard menu control
-- Footer landmark and footer navigation links
-- Navigation landmark, `aria-current`, arrow-key focus movement, mobile open state
-
-## Contribution guidelines
-
-1. Create a feature branch from `main`:
-   ```bash
-   git checkout -b feature/<short-description>
-   ```
-2. Keep changes focused on one concern (UI, theme, tests, docs).
-3. Before opening a PR, run:
-   ```bash
-   npm run lint
-   npm run typecheck
-   npm test
-   npm run build
-   ```
-4. Use clear commit messages (what/why), e.g. `feat(layout): add accessible primary navigation`.
-5. Prefer small PRs with screenshots for visual changes and notes on accessibility impact.
-6. Do not commit secrets, credentials, or environment-specific tokens. Use `.env.example` as the template for local env vars.
-
-### Branching model
-
-- `main` — stable, releasable
-- `feature/*` — new functionality
-- `fix/*` — bug fixes
-- `chore/*` — tooling, docs, dependencies
-
-## Accessibility baseline
-
-- Landmarks and labels for assistive technologies
-- Visible `:focus-visible` outlines
-- Theme colors selected for AA contrast
-- Keyboard operability for primary navigation and header controls
+- TypeScript only
+- Prefer semantic HTML and ARIA over div-only structures
+- Colocate unit tests as `*.test.tsx`
+- Path alias: `@/...` → `src/...`
 
 ## License
 

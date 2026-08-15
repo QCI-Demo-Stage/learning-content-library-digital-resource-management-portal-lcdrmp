@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from 'react';
+import { NavLink } from 'react-router-dom';
 import type { NavItem } from './navItems';
 
 interface NavigationProps {
@@ -66,14 +67,16 @@ export function Navigation({
       <ul className="site-nav__list" role="list" onKeyDown={handleKeyDown}>
         {items.map((item) => (
           <li key={item.id}>
-            <a
-              className="site-nav__link"
-              href={item.href}
-              aria-current={item.current ? 'page' : undefined}
+            <NavLink
+              className={({ isActive }) =>
+                isActive ? 'site-nav__link is-active' : 'site-nav__link'
+              }
+              to={item.href}
+              end={item.href === '/'}
               onClick={onNavigate}
             >
               {item.label}
-            </a>
+            </NavLink>
           </li>
         ))}
       </ul>

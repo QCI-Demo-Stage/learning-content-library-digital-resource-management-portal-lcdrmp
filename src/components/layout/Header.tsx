@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTheme } from '@/theme';
 import { Navigation } from './Navigation';
 import { primaryNavItems } from './navItems';
@@ -11,13 +12,13 @@ interface HeaderProps {
 export function Header({ title = 'HEDCSP', tagline = 'Healthcare Equipment Portal' }: HeaderProps) {
   const { mode, toggleMode } = useTheme();
   const [navOpen, setNavOpen] = useState(false);
-  const navId = useId();
   const brandId = useId();
+  const navId = 'primary-navigation';
 
   return (
     <header className="site-header" role="banner">
       <div className="container site-header__inner">
-        <a className="brand" href="#main-content" aria-labelledby={brandId}>
+        <Link className="brand" to="/" aria-labelledby={brandId}>
           <span className="brand__mark" aria-hidden="true">
             HE
           </span>
@@ -25,7 +26,7 @@ export function Header({ title = 'HEDCSP', tagline = 'Healthcare Equipment Porta
             <span className="brand__name">{title}</span>
             <span className="brand__tagline">{tagline}</span>
           </span>
-        </a>
+        </Link>
 
         <div className="site-header__nav-region">
           <button

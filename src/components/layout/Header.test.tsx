@@ -1,20 +1,12 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { Header } from './Header';
-import { ThemeProvider } from '@/theme';
-
-function renderHeader() {
-  return render(
-    <ThemeProvider defaultMode="light">
-      <Header />
-    </ThemeProvider>,
-  );
-}
+import { renderWithProviders } from '@/test/test-utils';
 
 describe('Header', () => {
   it('renders the product brand and banner landmark', () => {
-    renderHeader();
+    renderWithProviders(<Header />);
 
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByText('HEDCSP')).toBeInTheDocument();
@@ -23,7 +15,7 @@ describe('Header', () => {
 
   it('exposes an accessible theme toggle', async () => {
     const user = userEvent.setup();
-    renderHeader();
+    renderWithProviders(<Header />);
 
     const toggle = screen.getByRole('button', { name: /switch to dark theme/i });
     expect(toggle).toHaveAttribute('aria-pressed', 'false');
@@ -38,7 +30,7 @@ describe('Header', () => {
 
   it('supports keyboard activation of the mobile menu control', async () => {
     const user = userEvent.setup();
-    renderHeader();
+    renderWithProviders(<Header />);
 
     const menuButton = screen.getByRole('button', { name: /menu/i });
     expect(menuButton).toHaveAttribute('aria-expanded', 'false');

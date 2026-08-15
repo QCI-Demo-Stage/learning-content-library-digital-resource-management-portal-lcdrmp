@@ -1,12 +1,13 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { Navigation } from './Navigation';
 import { primaryNavItems } from './navItems';
+import { renderWithProviders } from '@/test/test-utils';
 
 describe('Navigation', () => {
   it('renders a primary navigation landmark with links', () => {
-    render(<Navigation items={primaryNavItems} />);
+    renderWithProviders(<Navigation items={primaryNavItems} />);
 
     expect(screen.getByRole('navigation', { name: /primary/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /dashboard/i })).toHaveAttribute(
@@ -18,7 +19,7 @@ describe('Navigation', () => {
 
   it('supports arrow-key movement between navigation links', async () => {
     const user = userEvent.setup();
-    render(<Navigation items={primaryNavItems} />);
+    renderWithProviders(<Navigation items={primaryNavItems} />);
 
     const dashboard = screen.getByRole('link', { name: /dashboard/i });
     const devices = screen.getByRole('link', { name: /devices/i });
@@ -34,7 +35,7 @@ describe('Navigation', () => {
   });
 
   it('can be collapsed for mobile layouts via data-open', () => {
-    const { container } = render(<Navigation items={primaryNavItems} open={false} />);
+    const { container } = renderWithProviders(<Navigation items={primaryNavItems} open={false} />);
     const nav = container.querySelector('.site-nav');
 
     expect(nav).toHaveAttribute('data-open', 'false');
