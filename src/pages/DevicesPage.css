@@ -1,0 +1,17 @@
+.devices-page .devices-toolbar {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.devices-page__count {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .devices-page .devices-toolbar {
+    grid-template-columns: 2fr 1fr;
+    align-items: end;
+  }
+}

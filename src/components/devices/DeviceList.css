@@ -1,0 +1,116 @@
+.device-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.device-list--empty {
+  padding: var(--space-lg);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.device-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.device-list__item {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.device-list__item:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+}
+
+.device-list__item:focus-visible,
+.device-list__items:focus-visible .device-list__item[tabindex='0'] {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.device-list__item[aria-selected='true'] {
+  border-color: var(--color-primary);
+  box-shadow: inset 4px 0 0 var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
+}
+
+.device-list__item-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.device-list__name {
+  font-family: var(--font-family-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.device-list__meta {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.device-list__meta > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.device-list__meta dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.device-list__meta dd {
+  margin: 0;
+  font-size: 0.975rem;
+}
+
+.device-list__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.device-list__selection {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  flex: 1 1 16rem;
+}
+
+@media (min-width: 768px) {
+  .device-list__meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .device-list__items {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,125 @@
+.dashboard-page .section-heading {
+  margin-bottom: var(--space-md);
+}
+
+.dashboard-page .section-heading h2 {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-family-display);
+  font-size: 1.25rem;
+}
+
+.dashboard-page .section-heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+  max-width: 42rem;
+}
+
+.dashboard-summary {
+  list-style: none;
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+}
+
+.dashboard-summary > li {
+  display: flex;
+}
+
+.dashboard-tile {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 9.5rem;
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.dashboard-tile:hover,
+.dashboard-tile:focus-visible {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.dashboard-tile__label {
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.dashboard-tile__value {
+  font-family: var(--font-family-display);
+  font-size: clamp(2rem, 2vw + 1.2rem, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.dashboard-tile__desc {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.dashboard-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.recent-device-list,
+.quick-actions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.recent-device-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.recent-device-list__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.recent-device-list__copy a {
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.recent-device-list__copy a:hover,
+.recent-device-list__copy a:focus-visible {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.recent-device-list__copy p {
+  margin: 0.2rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.quick-actions .button {
+  width: 100%;
+  justify-content: center;
+}
