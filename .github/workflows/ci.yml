@@ -1,0 +1,112 @@
+name: CI — Lint & Build
+
+on:
+  push:
+    branches: [main, master, 'tymeline-**']
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Lint, typecheck, and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prettier format check
+        run: npm run format:check
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      - name: Upload build artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hedcsp-dist
+          path: dist/
+          retention-days: 7
+
+  accessibility-smoke:
+    name: Accessibility smoke (axe)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: quality-gate
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Start preview server
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 &
+          echo $! > /tmp/preview.pid
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4173/ >/dev/null; then
+              echo "Preview server ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Preview server failed to start"
+          exit 1
+
+      - name: Install synced Chrome + ChromeDriver
+        run: |
+          npx browser-driver-manager install chrome | tee /tmp/bdm.env
+          # shellcheck disable=SC1091
+          eval "$(grep -E '^CHROME|^CHROMEDRIVER' /tmp/bdm.env | sed 's/^/export /')"
+          echo "CHROME_TEST_PATH=$CHROME_TEST_PATH" >> "$GITHUB_ENV"
+          echo "CHROMEDRIVER_TEST_PATH=$CHROMEDRIVER_TEST_PATH" >> "$GITHUB_ENV"
+
+      - name: Run axe accessibility scan
+        run: |
+          npx axe http://127.0.0.1:4173/ \
+            --exit \
+            --tags wcag2a,wcag2aa,wcag21a,wcag21aa \
+            --chrome-path "${CHROME_TEST_PATH}" \
+            --chromedriver-path "${CHROMEDRIVER_TEST_PATH}"
+
+      - name: Stop preview server
+        if: always()
+        run: |
+          if [ -f /tmp/preview.pid ]; then
+            kill "$(cat /tmp/preview.pid)" || true
+          fi

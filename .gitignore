@@ -1,13 +1,39 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
 # Dependencies
 node_modules/
-vendor/
 
 # Env
 .env
-.env.local
+.env.*
+!.env.example
 
-# Build / IDE
+# Build / coverage / reports
 dist/
+dist-ssr
 build/
+coverage/
+*.local
+docs/a11y-reports/*
+!docs/a11y-reports/.gitkeep
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
 .idea/
-*.log
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# TypeScript
+*.tsbuildinfo
