@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-display: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-body: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', sans-serif;
+
+  --color-teal: #1f7a6c;
+  --color-teal-deep: #0b4f4a;
+  --color-accent: #c45c26;
+  --color-ink: #142428;
+  --color-ink-muted: #3d5552;
+  --color-surface: #f3f8f7;
+  --color-surface-muted: #e6efed;
+  --color-border: #c9dbd6;
+
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, #b7ddd4 35%, transparent),
+      transparent 42%
+    ),
+    linear-gradient(180deg, #eef5f3 0%, var(--color-surface) 40%, #e7f0ee 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}

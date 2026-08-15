@@ -1,0 +1,21 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-shell__main {
+  flex: 1;
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.app-shell__main:focus {
+  outline: none;
+}
+
+.app-shell__main:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
