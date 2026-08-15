@@ -1,0 +1,117 @@
+.settings-page {
+  animation: rise-in 420ms ease both;
+}
+
+.settings-page__header {
+  margin-bottom: var(--space-xl);
+}
+
+.settings-page__lede {
+  max-width: 40rem;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+.settings-page__status {
+  min-height: 1.5rem;
+  margin-bottom: var(--space-md);
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.settings-page__status:empty {
+  margin-bottom: 0;
+}
+
+.settings-fieldset {
+  margin: 0 0 var(--space-xl);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.settings-fieldset legend {
+  padding-inline: var(--space-sm);
+  font-family: var(--font-brand);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.settings-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.form-field input[aria-invalid='true'],
+.form-field select[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.form-field__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.925rem;
+}
+
+.checkbox-field {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.checkbox-field input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.settings-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-page {
+    animation: none;
+  }
+}

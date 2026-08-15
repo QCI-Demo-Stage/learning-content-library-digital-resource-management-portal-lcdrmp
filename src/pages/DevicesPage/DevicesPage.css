@@ -1,0 +1,9 @@
+.devices-page__header {
+  margin-bottom: var(--space-xl);
+}
+
+.devices-page__lede {
+  max-width: 42rem;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}

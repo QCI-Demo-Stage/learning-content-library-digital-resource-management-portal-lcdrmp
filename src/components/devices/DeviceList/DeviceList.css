@@ -1,0 +1,130 @@
+.device-list {
+  animation: rise-in 420ms ease both;
+}
+
+.device-list__heading {
+  margin-bottom: var(--space-lg);
+}
+
+.device-list__controls {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .device-list__controls {
+    grid-template-columns: 2fr 1fr;
+    align-items: end;
+  }
+}
+
+.device-list__count {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.device-list__empty {
+  margin: 0;
+  padding: var(--space-lg);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+.device-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border-radius: var(--radius-md);
+}
+
+.device-list__items:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.device-list__item {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: left;
+  min-height: 3.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.device-list__item:hover,
+.device-list__item--active {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-surface-elevated) 70%, var(--color-surface));
+}
+
+.device-list__item--selected {
+  border-color: var(--color-primary);
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.device-list__item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.device-list__item-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.device-list__item-meta {
+  color: var(--color-text-muted);
+  font-size: 0.925rem;
+}
+
+.device-list__badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.device-list__badge--online {
+  color: var(--color-success);
+}
+
+.device-list__badge--offline,
+.device-list__badge--maintenance {
+  color: var(--color-danger);
+}
+
+.device-list__badge--update-available {
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-list,
+  .device-list__item {
+    animation: none;
+    transition: none;
+  }
+}
