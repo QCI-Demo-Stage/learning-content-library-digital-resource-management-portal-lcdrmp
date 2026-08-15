@@ -1,0 +1,9 @@
+{
+  "tool": "Lighthouse",
+  "date": "2026-08-15",
+  "url": "http://127.0.0.1:4173",
+  "categories": {
+    "accessibility": 100
+  },
+  "notes": "Ran against Vite production preview after npm run build. No failed accessibility audits."
+}
